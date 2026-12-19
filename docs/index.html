@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northeast India | Landslide archive</title>
+<style>
+body{font:16px/1.55 system-ui;background:#f6f6ef;color:#173832;margin:auto;padding:5vw;max-width:1060px}
+h1{font:normal clamp(34px,6vw,68px)/1.06 Georgia;margin:14px 0}strong{color:#226253;letter-spacing:.14em;font-size:13px}
+section{display:flex;gap:16px;flex-wrap:wrap;margin:32px 0}select,input{display:block;font:inherit;color:inherit;background:white;padding:12px;border:1px solid #97afa6;border-radius:6px;max-width:100%;box-sizing:border-box}
+article{border-top:1px solid #b7c9c1;padding:16px 0;display:grid;grid-template-columns:120px 180px 1fr 150px;gap:10px}small{font-size:14px;color:#365e56}
+@media(max-width:680px){article{display:flex;flex-wrap:wrap}span{width:100%}}
+</style>
+<strong>NORTHEAST INDIA &nbsp; / &nbsp; EVENT CATALOG</strong>
+<h1>Historical landslides</h1>
+<p>Explore recorded events by state, date and trigger. Historical reports cannot predict current risk or provide live warnings.</p>
+<section><label>State<select id="region"><option value="">All states</option></select></label>
+<label>Year<select id="year"><option value="">All years</option></select></label>
+<label>Search events<input id="query" placeholder="Place or trigger" type="search"></label></section>
+<h2 aria-live="polite" id="count"></h2><div id="rows"></div>
+<footer>Source file · datasets/ner_landslides_filtered.csv</footer>
+<script src="events.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+for(const state of [...new Set(events.map(e=>e[1]))].sort()) $('region').add(new Option(state,state));
+for(const year of new Set(events.map(e=>e[0].slice(0,4)))) $('year').add(new Option(year,year));
+function show(){
+ const term=$('query').value.trim().toLowerCase();
+ const selected=events.filter(([date,state,title,trigger])=>
+  (!$('region').value || $('region').value===state) && date.startsWith($('year').value) &&
+  (title+' '+trigger).toLowerCase().includes(term));
+ $('count').textContent=selected.length+' of '+events.length+' records';
+ $('rows').replaceChildren();
+ for(const row of selected){
+  const item=document.createElement('article');
+  row.forEach((text,i)=>{const cell=document.createElement(['time','b','span','small'][i]);cell.textContent=text||'Unknown';item.append(cell)});
+  $('rows').append(item);
+ }
+}
+document.addEventListener('input',show);show();
+</script></html>
