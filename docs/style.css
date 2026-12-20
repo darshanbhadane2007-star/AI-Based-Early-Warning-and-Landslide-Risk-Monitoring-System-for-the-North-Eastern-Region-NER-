@@ -5,8 +5,8 @@ nav>div,.heading{justify-content:space-between}nav>div{height:68px}
 nav strong{font-size:19px;letter-spacing:-.04em}nav span{font-size:15px;font-weight:500;letter-spacing:0}
 a{color:inherit;font-weight:550;font-size:13px;text-underline-offset:4px}
 header{background:linear-gradient(90deg,#102e24f5,#102e24a6 48%,#102e243d),url('https://images.unsplash.com/photo-1724738058704-110b9ac3b039?auto=format&fit=crop&w=1900&q=82') center 54%/cover,#244735;color:#fff;padding:46px 0 84px}
-header label,.eyebrow,.labels{font:600 11px/1.6 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#627167}
-header label{color:#d3e7b0}h1{font:normal clamp(40px,5.6vw,74px)/1.09 Georgia,serif;letter-spacing:-.048em;margin:12px 0}
+header .caption,.eyebrow,.labels{font:600 11px/1.6 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#627167}
+header .caption{color:#d3e7b0}h1{font:normal clamp(40px,5.6vw,74px)/1.09 Georgia,serif;letter-spacing:-.048em;margin:12px 0}
 header p{max-width:510px;margin:0 0 22px;color:#f2f4ec;font-size:16px}
 header span{border:1px solid #ffffff55;padding:6px 11px;font-size:12px;border-radius:30px;margin-right:8px}
 main{margin-top:-42px}
@@ -35,3 +35,12 @@ h2{font-size:19px;letter-spacing:-.03em;margin:4px 0 10px}
 .heading:last-child{margin-top:20px}footer{padding:24px 0 42px}footer a{margin-left:6px}
 @media(max-width:900px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}.overview{grid-template-columns:1fr}.row{grid-template-columns:100px 140px 1fr 110px}}
 @media(max-width:620px){nav a{display:none}header{padding:30px 0 70px}header p{font-size:14px}form,section{padding:16px}form{gap:10px}.row{grid-template-columns:1fr 1fr;gap:7px}.row span{grid-column:1/-1}.labels span{display:none}.row b{text-align:right}#timeline{gap:1px;height:200px}#timeline button{font-size:10px}.heading{flex-wrap:wrap}#download{font-size:12px}#bars button{grid-template-columns:120px 1fr 24px;font-size:12px}}
+
+:focus-visible{outline:3px solid #986421;outline-offset:3px}
+#bars button{min-height:34px}
+#timeline button{min-width:0;flex:1 1 0}
+#timeline button[aria-pressed=true],#bars button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #9f753b}
+#records:focus{outline:0}
+#loadIssue{background:#fff;padding:20px;border-radius:10px}
+@media(max-width:400px){#timeline{gap:0}#timeline button{font-size:9px}.heading:last-child button{font-size:13px}header span{font-size:11px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

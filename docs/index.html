@@ -1,29 +1,37 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Landslide records · Northeast India</title>
+<meta name="description" content="Filter historical landslide reports across Northeast India by date, state, trigger and location.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://ner-landslide-archive.vercel.app/">
+<meta property="og:title" content="Landslide records · Northeast India">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Filter historical landslide reports across Northeast India by date, state, trigger and location.">
+<meta property="og:url" content="https://ner-landslide-archive.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23103f38'/%3E%3Ctext x='24' y='33' font-family='sans-serif' font-size='25' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="app.js"></script></head>
 <body>
 <nav><div><strong><svg width="36" height="32" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M2 28 17 5l8 13 5-7 9 17H2Zm8 0 7-11 6 11m2-10-4 6"/></svg>NER <span>/ Landslide archive</span></strong><a href="#records">Event register ↓</a></div></nav>
-<header><div><label>INDIA　/　NORTH EASTERN REGION</label>
+<header><div><div class="caption">INDIA　/　NORTH EASTERN REGION</div>
 <h1>Landslide records</h1>
 <p>Explore ten years of reported landslides across eight states. The archive shows past events and cannot provide current warnings.</p>
 <span>2007 — 2016</span><span>Historical data</span></div></header>
-<main>
+<main><p id="loadIssue" role="alert" hidden>Records are unavailable. Reload the page to retry.</p>
 <form id="filters">
-<label>Search<input id="query" type="search" placeholder="Place or keyword"></label>
+<label>Search<input maxlength="160" id="query" type="search" placeholder="Place or keyword"></label>
 <label>State<select id="region"><option value="">All states</option></select></label>
 <label>Year<select id="year"><option value="">All years</option></select></label>
 <label>Trigger<select id="cause"><option value="">All triggers</option></select></label>
 <button id="reset" type="reset">Clear filters</button>
 </form>
 <div class="overview"><section>
-<div class="eyebrow">Matching events</div><div class="metric"><b id="total" aria-live="polite"></b><span id="of"></span></div>
+<div class="eyebrow">Matching events</div><div class="metric"><b id="total"></b><span id="of"></span></div>
 <h2>Reports by state</h2><div id="bars"></div>
 </section><section><div class="eyebrow">Timeline</div>
 <h2>Events by year</h2><div id="timeline"></div>
 <p id="summary"></p></section></div>
-<section id="records"><div class="heading"><h2>Event register</h2><button id="download">Export CSV ↓</button></div>
+<section id="records" tabindex="-1"><div class="heading"><h2>Event register</h2><button id="download" disabled>Export CSV ↓</button></div>
 <div class="row labels"><button id="sort">Date ↓</button><span>State</span><span>Location</span><span>Trigger</span></div>
-<div id="rows"></div><div class="heading"><span id="range"></span><div><button id="prev">← Previous</button> <button id="next">Next →</button></div></div></section>
+<div id="rows" role="list" aria-label="Matching events"></div><div class="heading"><span role="status" id="range"></span><div><button id="prev">← Previous</button> <button id="next">Next →</button></div></div></section>
 <footer>Source · Northeast India landslide project dataset. Reporting varies by place and year. Counts do not measure hazard levels. <a href="https://unsplash.com/photos/bvsZAiOd8I0">Photo by Satya deep</a></footer>
 </main></body></html>

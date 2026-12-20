@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ner-landslide-archive.vercel.app/sitemap.xml
